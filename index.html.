@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Il mio codice</title>
+  <style>
+    body {
+      background: #171b24;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 90vh;
+      margin: 0;
+    }
+    #codice {
+      font-size: 75px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      color: #43df91;
+    }
+    #ora {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div>ORA ATTUALE</div>
+  <div id="ora">--:--</div>
+  <div id="codice">----</div>
+
+  <script>
+    function aggiornaOra() {
+      const adesso = new Date();
+
+      const ore = String(adesso.getHours())
+        .padStart(2, '0');
+
+      const minuti = String(adesso.getMinutes())
+        .padStart(2, '0');
+
+      document.getElementById('ora').textContent =
+        ore + ':' + minuti;
+
+      document.getElementById('codice').textContent =
+        ore + minuti;
+    }
+
+    aggiornaOra();
+    setInterval(aggiornaOra, 1000);
+  </script>
+
+</body>
+  </html>
+  
