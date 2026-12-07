@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il mio codice</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding-top: 80px;
+}
+#codice {
+  font-size: 65px;
+  color: #38e8a5;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>IL MIO CODICE</h1>
+<div id="codice">0000</div>
+<p id="ora"></p>
+<p id="timer"></p>
+
+<script>
+async function aggiorna() {
+  const minuto = Math.floor(Date.now() / 60000);
+  const dati = new TextEncoder().encode(String(minuto));
+  const hash = await crypto.subtle.digest("SHA-256", dati);
+  const bytes = new Uint8Array(hash);
+
+  let numero = 0;
+  for (let i = 0; i < 4; i++) {
+    numero = numero * 256 + bytes[i];
+  }
+
+  document.getElementById("codice").textContent =
+    String(numero % 10000).padStart(4, "0");
+
+  const adesso = new Date();
+  document.getElementById("ora").textContent =
+    "Ora: " + adesso.toLocaleTimeString("it-IT");
+
+  document.getElementById("timer").textContent =
+    "Cambio tra " + (60 - adesso.getSeconds()) + " secondi";
+}
+
+aggiorna();
+setInterval(aggiorna, 1000);
+</script>
+
+</body>
+</html>
